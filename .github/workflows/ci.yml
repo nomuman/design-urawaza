@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Skill frontmatter sanity
+        run: |
+          python - << 'PYEOF'
+          import yaml
+          s = open('skills/design-urawaza/SKILL.md', encoding='utf-8').read()
+          assert s.startswith('---'), 'SKILL.md must start with frontmatter'
+          d = yaml.safe_load(s.split('---')[1])
+          assert d['name'] == 'design-urawaza', d['name']
+          assert 'description' in d
+          print('frontmatter OK')
+          PYEOF

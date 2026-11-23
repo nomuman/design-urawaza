@@ -53,6 +53,7 @@ npx skills add nomuman/design-urawaza
 
 - 原佑一（サイバーエージェント）「美しいUIを作るためにデザイナーが意識している ちょっとした考え方」Speaker Deck — https://speakerdeck.com/yuichi_hara7/mei-siiuiwozuo-rutameni-dezainagayi-shi-siteiru-tiyotutositakao-efang
 - @mai_designlabo（NOGUCHI DESIGN）「デザインがしっくりこないときに試す裏技集」 — https://x.com/mai_designlabo/status/2124148025488757089
+- @fujikururi「スライドの『AIっぽさ』図解」 — https://x.com/fujikururi/status/2124647602448982268（Part 3のデッキ全体チェック、0.2.0で追加）
 
 ## ライセンス
 

@@ -1,6 +1,6 @@
 ---
 name: design-urawaza
-description: "Why designs look 'almost right' and how to fix the last 10%: 3 perception rules (optical centre beats numeric centre, colour changes with area, balance by visual weight not numbers) plus 12 finishing moves (URAWAZA) organised as symptom → move — stabilise the base, split sections, sharpen the subject, cut colours/fonts/lines, add whitespace, break one element on purpose. Use when making or polishing slides, pages, UI, or graphics, and whenever a layout feels off despite 'correct' numbers. Sources: CyberAgent designer Yuichi Hara's 'little ways of thinking for beautiful UI' (Speaker Deck) and @mai_designlabo (NOGUCHI DESIGN)."
+description: "Why designs look 'almost right' and how to fix the last 10%: 3 perception rules (optical centre beats numeric centre, colour changes with area, balance by visual weight not numbers), 12 finishing moves (URAWAZA) organised as symptom → move, and 7 deck-level checks (background discipline, one colour one meaning, accent discipline, one hero per page, page pacing). Use when making or polishing slides, pages, UI, or graphics, and whenever a layout feels off despite 'correct' numbers. Sources: CyberAgent designer Yuichi Hara's 'little ways of thinking for beautiful UI' (Speaker Deck), @mai_designlabo (NOGUCHI DESIGN), and @fujikururi's 'AI-looking slides' field guide."
 ---
 
 # design-urawaza — the last 10% of design
@@ -116,6 +116,48 @@ Diagnose the symptom in one phrase; the symptom picks the move.
   adds polish. It must be real, subject-related wording — gibberish
   or random buzzwords undo the effect.
 
+## Part 3 — Deck-level checks: the page is not the unit
+
+Parts 1–2 fix a single page. A deck can still fail as a whole: every
+page individually fine, the set reading as AI-generated. Run these
+seven checks across the full deck before shipping.
+
+1. **Background discipline.** Body slides share one background.
+   Change it only at the cover, a chapter break, or the closing
+   page — and only with a reason you can say in one line.
+   Alternating backgrounds to "add variety" is a tell.
+2. **One colour, one meaning.** Assign each colour a single role
+   for the whole deck and write the roles down with the palette.
+   If the accent means "effect" on one page and "risk" on another,
+   fix the palette, not the page.
+3. **Accent discipline.** Data sits in grey plus one colour; the
+   vivid accent lands only on the number the page exists to prove.
+   In a chart, grey is the base — colour only the bar or line the
+   title talks about, never mechanically the maximum value.
+4. **One hero per page.** At most one oversized number or element
+   per page, and emphasis uses exactly one lever — size, space, or
+   colour — never all three at once. Three giant numbers on one
+   page means none of them is the point.
+5. **Lines must earn their place.** A line is allowed only as
+   structure: the same position on every page, separating real
+   sections. A line that exists because a corner looked empty is
+   decoration — remove it (move 08) or promote it to structure.
+6. **Cards follow relationships.** Before laying out cards, name
+   the relationship between the items — cause/effect, main/sub, or
+   parallel. Only genuinely parallel items get equal sizes; a
+   main/sub relationship must be visible in the sizes. Deciding
+   "three cards in a row" first and fitting content into them is
+   the tell this check exists to catch.
+7. **Page pacing.** Assign every page a strength — strong, medium,
+   or quiet. Strong pages are roughly 20% of the deck, there is at
+   least one quiet page, and never three strong pages in a row.
+   A deck where every page shouts has no climax.
+
+**Deck check before shipping:** (1) Could you state why each
+background change exists? (2) Does every colour mean one thing?
+(3) Is the accent rare enough to mean something? (4) Does each
+page have exactly one hero? (5) Does the deck have a quiet page?
+
 ## Guardrails
 
 - **At most 2–3 moves per design.** Stacking everything is how a
@@ -137,5 +179,10 @@ Diagnose the symptom in one phrase; the symptom picks the move.
   「デザインがしっくりこないときに試す裏技集」 (2026) —
   https://x.com/mai_designlabo/status/2124148025488757089
   (Part 2's twelve moves.)
+- @fujikururi, 「スライドの『AIっぽさ』図解」 (2026) —
+  https://x.com/fujikururi/status/2124647602448982268
+  (Part 3's seven deck-level checks: background discipline, colour
+  semantics, accent discipline, one hero per page, structural
+  lines, relationship-first cards, page pacing.)
 - The symptom mapping, ordering, checks, and guardrails are this
   skill's editorial layer on top of those sources.

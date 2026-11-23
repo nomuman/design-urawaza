@@ -86,6 +86,9 @@ originals:
   https://speakerdeck.com/yuichi_hara7/mei-siiuiwozuo-rutameni-dezainagayi-shi-siteiru-tiyotutositakao-efang
 - @mai_designlabo (NOGUCHI DESIGN), 「デザインがしっくりこないときに
   試す裏技集」 — https://x.com/mai_designlabo/status/2124148025488757089
+- @fujikururi, 「スライドの『AIっぽさ』図解」 —
+  https://x.com/fujikururi/status/2124647602448982268
+  (Part 3's deck-level checks, added in 0.2.0)
 
 ## License
 

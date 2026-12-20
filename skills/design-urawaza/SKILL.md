@@ -1,66 +1,25 @@
 ---
 name: design-urawaza
-description: "Why designs look 'almost right' and how to fix the last 10%: 3 perception rules (optical centre beats numeric centre, colour changes with area, balance by visual weight not numbers), 12 finishing moves (URAWAZA) organised as symptom → move, and 7 deck-level checks (background discipline, one colour one meaning, accent discipline, one hero per page, page pacing). Use when making or polishing slides, pages, UI, or graphics, and whenever a layout feels off despite 'correct' numbers. Sources: CyberAgent designer Yuichi Hara's 'little ways of thinking for beautiful UI' (Speaker Deck), @mai_designlabo (NOGUCHI DESIGN), and @fujikururi's 'AI-looking slides' field guide."
+description: Compare small UI, slide and graphic adjustments through optical alignment, colour area and visual weight. Use when a layout feels uneven or an icon looks off-centre. Check the result at the intended size and keep the original when it works better.
 ---
 
-# design-urawaza — the last 10% of design
+# design-urawaza
 
-Designs rarely fail on the big structure. They fail on small
-perceptual mismatches: things that are numerically correct but look
-wrong. This skill has two layers — **perception rules** (why it looks
-off, from professional UI practice) and **finishing moves** (what to
-do when it still doesn't sit right).
+Start with a screenshot or rendered layout at its intended size. Name the part that looks uneven. Make one change, compare the two versions, and explain what improved or why you kept the original. If you cannot render the design, describe the comparison as a proposal.
 
-## Part 1 — Perception rules: design for the eye, not the ruler
+## Part 1 — Three visual checks
 
-### Rule 1 — The visual centre is above the numeric centre
+### Rule 1 — Check optical alignment
 
-Due to the vertical-distance illusion （上方距離過大の錯視）, the upper
-half of a space looks larger than the lower half. Anything placed at
-the exact geometric centre looks like it is sinking.
+A centred icon can appear low in a particular typeface or frame. Compare the original with a small upward shift. A top to bottom margin ratio near 48:52 is one starting point. Keep the hit area and focus ring fixed. Recheck small sizes and wrapped text.
 
-- Centre elements **slightly above** the numeric centre: in a
-  container, a top:bottom margin ratio around 48:52 is a good start.
-- Applies to: icons in buttons, text in badges and chips, play
-  buttons on thumbnails, hero content in a slide, logos in a box.
-- If a centred thing "looks low", it is not your imagination — nudge
-  it up a few pixels instead of re-measuring.
+### Rule 2 — Compare colour at different sizes
 
-### Rule 2 — Colour changes with area （色の面積効果）
+A thin line and a large panel can give the same colour different visual weight. Compare the two at their actual sizes before adding a colour variant. Preserve brand constraints, text contrast and the meaning of states in both themes. Keep one token if it works in both places.
 
-The same colour reads differently at different sizes: in a large
-area, light colours look lighter and dark colours look darker — the
-colour effectively gets stronger. One hex value everywhere is a bug,
-not consistency.
+### Rule 3 — Balance visual weight
 
-- Small elements (badges, labels, thin lines) need a slightly
-  **brighter / more saturated** version to match how the colour feels
-  in a large field.
-- Large fields (backgrounds, big blocks) need a slightly **deeper /
-  calmer** version, or they will shout over the content.
-- When a design uses one brand colour at two very different sizes,
-  ship two tuned values on purpose, like a professional would
-  (example from practice: #237B31 for a small element, #298737 where
-  it appears larger).
-
-### Rule 3 — Balance by visual weight （重心）, not by numbers
-
-Equal margins do not produce balance when the two sides weigh
-differently. Visual weight grows with darkness, density, and detail:
-a dense block of text or a photo outweighs the same area of sparse
-text or flat colour.
-
-- Judge centring and alignment by where the **centre of gravity
-  looks**, then set the numbers to match the look — not the reverse.
-- A numerically centred element can still look pulled to one side;
-  trust the look and shift it.
-- Dense content placed outward pushes the visual centre outward;
-  sparse content lets it drift inward. Compensate in the spacing.
-
-**Check before shipping any layout:** (1) Does anything "centred"
-actually look centred? (2) Does each reused colour look the same at
-every size it appears? (3) Does the page balance by weight, or only
-by arithmetic?
+Compare the space around a dense photo with the space around a short title. Adjust the gap on one side and check the composition again when the title wraps. If the result breaks alignment elsewhere, restore the original.
 
 ## Part 2 — Finishing moves: when it still doesn't sit right
 
@@ -160,14 +119,7 @@ page have exactly one hero? (5) Does the deck have a quiet page?
 
 ## Guardrails
 
-- **At most 2–3 moves per design.** Stacking everything is how a
-  quiet design becomes slop. Apply, look, stop.
-- **Order matters:** perception check → subtract → space → structure
-  → break → accent. Most designs are fixed by the first two steps.
-- **Subject first.** Every adjustment serves the subject's own world.
-  A move that would work identically on any other product is
-  decoration, not design.
-- **Re-check after each change.** If the symptom is gone, stop.
+Limit the first pass to two or three changes. Check whether the specific problem survives each edit. Stop when the original concern has been resolved. Describe any trade-off in legibility, interaction or hierarchy.
 
 ## Sources
 

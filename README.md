@@ -5,81 +5,35 @@
 
 English | [日本語版 README](README.ja.md)
 
-**An agent skill for the last 10% of design.**
-Your layout is structurally fine, the numbers are "correct" — and it
-still looks off. This skill teaches an agent *why*, and what to nudge.
+Does this play icon look centred? The three circles have the same diameter. Only the height of the triangle changes.
 
-## The problem
+![A 96 px play control with its triangle at 0, −2 and −4 px from the centre line](examples/play-button.svg)
 
-Professional designers constantly make adjustments that look like
-mistakes to everyone else: margins that differ top and bottom, one
-brand colour shipped as two hex values, a "centred" element that is
-not centred. They are not sloppy. They are correcting for how eyes
-actually work — and AI agents, which design by arithmetic, never do.
+`design-urawaza` helps an agent compare small changes to spacing, colour and visual weight. Start with a screenshot at the size people will see. Keep the original if the change makes no visible improvement.
 
-## Layer 1 — Perception rules (why it looks off)
+## Try it
 
-From CyberAgent designer Yuichi Hara's widely-shared talk on the
-little ways of thinking behind beautiful UI:
-
-1. **The visual centre is above the numeric centre.** The upper half
-   of a space looks larger （上方距離過大の錯視）, so geometrically
-   centred content looks like it sinks. Centre things slightly high
-   (top:bottom ≈ 48:52) — icons in buttons, text in badges, heroes.
-2. **Colour changes with area （色の面積効果）.** A colour gets
-   stronger as its area grows. Small elements need a brighter,
-   punchier sibling value; large fields need a calmer one. One hex
-   everywhere is a bug, not consistency.
-3. **Balance by visual weight （重心）, not by numbers.** Dark, dense,
-   detailed content outweighs sparse content of the same size. Equal
-   margins over unequal weights produce an unbalanced page that
-   measures perfectly.
-
-## Layer 2 — Finishing moves (what to do when it still feels off)
-
-From NOGUCHI DESIGN's "裏技集" — twelve small moves, organised in
-this skill as **symptom → move**, with an order of operations:
-
-- **Subtract first** (fixes most designs): cut colours to 1–2, cut
-  fonts, remove lines, add whitespace
-- **Stabilise & structure**: solid band at the bottom, solid band to
-  split sections, sharpen the main subject over the sub-message
-- **Break the pattern once**: one shape, or one element deliberately
-  offset （ハズし）
-- **Accent last**: background image, an in-palette gradient,
-  decorative English (real words, related to the subject)
-
-Guardrails: at most 2–3 moves per design; check after each one; the
-subject's own world beats any generic trick.
-
-## Install
-
-```
-npx skills add nomuman/design-urawaza
+```sh
+npx skills add nomuman/design-urawaza --skill design-urawaza
 ```
 
-or copy `skills/design-urawaza/` into your agent's skills directory
-(Claude Code, Codex, Cursor, and other skills-compatible agents).
+You can also copy the [skill directory](skills/design-urawaza) into your agent's skills folder. Attach a screenshot and try this prompt.
 
-## Worked examples
+> The play icon seems low at 96 px. Compare the original with a 2 px lift. Keep the hit area fixed. Check the same icon at 32 px before recommending a change.
 
-`examples/optical-adjustments.md` — the sinking play button, one
-green at two sizes, the hero that measures centred but looks
-left-heavy, and the badge text that sits low. Each with the fix and
-the numbers.
+## What to compare
 
-## Pairs well with
+| Symptom | Change one variable | Check before keeping it |
+| --- | --- | --- |
+| A label looks low | Shift the glyph up slightly | Does the geometric centre look better in a smaller control? |
+| A badge is hard to see | Compare the same colour on a badge and a panel | Can you still read the text in both themes? |
+| A hero looks lopsided | Reduce one margin beside the denser block | Does the spacing still work when the title wraps? |
 
-- [punchline-first](https://github.com/nomuman/punchline-first) —
-  content structure (one punchline, details to the supplement, scored
-  reader loop) plus a design gate against the generic AI look. This
-  skill is the fine-adjustment layer that gate points to.
+[Four worked examples](examples/optical-adjustments.md) cover these choices. The [full guide](skills/design-urawaza/SKILL.md) adds twelve possible adjustments and a checklist for a slide deck. If the point of the page is unclear, settle the wording first with [punchline-first](https://github.com/nomuman/punchline-first).
 
 ## Sources & credit
 
-This skill is a curated distillation with an editorial layer
-(symptom mapping, ordering, checks, guardrails), not a copy of the
-originals:
+The sources below informed the examples, the order of adjustments and the slide checklist.
 
 - Yuichi Hara (CyberAgent), 「美しいUIを作るためにデザイナーが意識
   している ちょっとした考え方」, Speaker Deck —

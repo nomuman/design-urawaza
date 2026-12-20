@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 218" role="img" aria-labelledby="title desc">
+  <title id="title">Play icon alignment at three vertical offsets</title>
+  <desc id="desc">The same 96 pixel button at zero, minus two and minus four pixels of vertical adjustment. The dotted line marks the geometric centre.</desc>
+  <rect width="640" height="218" rx="12" fill="#f4f2ec"/>
+  <g fill="#173937">
+    <circle cx="114" cy="101" r="48"/>
+    <circle cx="320" cy="101" r="48"/>
+    <circle cx="526" cy="101" r="48"/>
+  </g>
+  <g fill="#fff">
+    <path d="M102 81L137 101L102 121Z"/>
+    <path d="M308 79L343 99L308 119Z"/>
+    <path d="M514 77L549 97L514 117Z"/>
+  </g>
+  <path d="M36 101H604" stroke="#d46b3e" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+  <g fill="#173937" font-family="system-ui,sans-serif" font-size="18" font-weight="600" text-anchor="middle">
+    <text x="114" y="189">0 px</text>
+    <text x="320" y="189">−2 px</text>
+    <text x="526" y="189">−4 px</text>
+  </g>
+</svg>

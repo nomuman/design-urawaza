@@ -1,40 +1,19 @@
-# Worked examples — Part 1 perception rules
+# Four small comparisons
 
-## 1. The play button that "sinks"
+## A play button
 
-A 96px circular play button on a video thumbnail, icon placed with
-flexbox `center`. It looks low.
+![Three vertical placements for one play icon](play-button.svg)
 
-- Numeric centre: icon offset 0.
-- Fix (Rule 1): shift the icon up 3–4px (about 4% of the container).
-  Nothing else changes; the sinking feeling disappears.
+View the 96 px circles at their intended size. The dotted line stays at the circle centre. The triangle moves up by 0, 2 and 4 px. Compare the tip of the triangle with the line, then compare the whole control without the line. A shift that helps at 96 px can feel exaggerated at 32 px.
 
-## 2. One green, two sizes
+## A badge and a header
 
-A brand green `#298737` is used for a full-width header band and for
-a small "Today" badge. In the band it looks right; in the badge it
-looks dull and slightly dark.
+Apply the same green to a full-width header and a small badge. Try a second value only on the badge. Check the label contrast in both versions. Reject the alternate colour if the text becomes harder to read.
 
-- Fix (Rule 2): keep the large-area value, and give the badge a
-  tuned, slightly deeper/brighter sibling (in the original practice
-  example, the pair was #237B31 / #298737). Two hex values, one
-  perceived colour.
+## A photo beside a heading
 
-## 3. Centred by numbers, pulled to the left
+Keep the image crop and type size fixed. Compare an equal gap on both sides with an 8 px increase on the photo side. Repeat with a two-line heading. Prefer the equal spacing if the extra gap disconnects the caption from the image.
 
-A hero block: photo on the left, headline + paragraph on the right,
-margins exactly equal (193px / 193px). It still looks left-heavy,
-because the photo is dark and dense while the text is sparse.
+## A label that looks low
 
-- Fix (Rule 3): don't touch the arithmetic — rebalance the weight.
-  Give the text side more room (or the photo side less) until the
-  centre of gravity *looks* centred. The final numbers will be
-  unequal, and that is the point.
-
-## 4. The badge text that sits low
-
-White text inside a pill badge, padding 8px top / 8px bottom.
-The text looks like it is sliding down.
-
-- Fix (Rule 1): padding 7px top / 9px bottom. Same total height,
-  visually centred.
+Try moving a label up by 1 px inside a 24 px badge. Include a label with descenders and one in the other supported language. If the shift clips a glyph or only helps one string, revisit the font metrics first.

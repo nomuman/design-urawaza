@@ -1,9 +1,8 @@
 # design-urawaza
 
 [![CI](https://github.com/nomuman/design-urawaza/actions/workflows/ci.yml/badge.svg)](https://github.com/nomuman/design-urawaza/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[English README](README.md) | 日本語版（このページ）
+[English](README.md)
 
 再生ボタンの三角形、どれが中央に見えますか。円はすべて直径96px。三角形だけを少しずつ上げています。
 
@@ -11,7 +10,7 @@
 
 `design-urawaza` は、画面やスライドの余白、色、配置を見直すためのスキルです。変更前と並べて、実際に使うサイズで違いを確かめます。
 
-[実寸で比べる見本](examples/play-button.html)をダウンロードしてブラウザで開くと、直径を32・64・96pxに切り替えられます。まず補助線を消したまま、中央に見える三角形を選んでください。補助線を出すと実際のずれが分かります。
+[実寸で比べる見本](examples/play-button.html)をダウンロードしてブラウザで開くと、直径を32・64・96pxに切り替えられます。96pxと32pxで一つずつ選び、「中心線を表示」で実際のずれと比べてみてください。選択はページを閉じるか、再読み込みすると消えます。
 
 ## 試し方
 
@@ -41,8 +40,8 @@ npx skills add nomuman/design-urawaza --skill design-urawaza
 
 - 原佑一（サイバーエージェント）「美しいUIを作るためにデザイナーが意識している ちょっとした考え方」Speaker Deck — https://speakerdeck.com/yuichi_hara7/mei-siiuiwozuo-rutameni-dezainagayi-shi-siteiru-tiyotutositakao-efang
 - @mai_designlabo（NOGUCHI DESIGN）「デザインがしっくりこないときに試す裏技集」 — https://x.com/mai_designlabo/status/2124148025488757089
-- @fujikururi「スライドの『AIっぽさ』図解」 — https://x.com/fujikururi/status/2124647602448982268（Part 3のデッキ全体チェック、0.2.0で追加）
+- @fujikururi「スライドの『AIっぽさ』図解」 — https://x.com/fujikururi/status/2124647602448982268（スライドを通して見るときの確認項目）
 
 ## ライセンス
 
-MIT
+[MIT](LICENSE)

@@ -1,17 +1,16 @@
 # design-urawaza
 
 [![CI](https://github.com/nomuman/design-urawaza/actions/workflows/ci.yml/badge.svg)](https://github.com/nomuman/design-urawaza/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 English | [日本語版 README](README.ja.md)
 
-Does this play icon look centred? The three circles have the same diameter. Only the height of the triangle changes.
+Does this play icon look centred? The three circles have the same diameter. Only the vertical position of the triangle changes.
 
 ![A 96 px play control with its triangle at 0, −2 and −4 px from the centre line](examples/play-button.svg)
 
 `design-urawaza` helps an agent compare small changes to spacing, colour and visual weight. Start with a screenshot at the size people will see. Keep the original if the change makes no visible improvement.
 
-Download the [interactive comparison](examples/play-button.html) and open it in a browser. Pick the triangle that looks centred at 96 px, then try 32 px. Turn on the guides to reveal the offsets. The example works offline.
+Download the [interactive comparison](examples/play-button.html) and open it in a browser. Pick the triangle that looks centred at 96 px, then try 32 px. Turn on **Show centre line** to reveal the offsets. Your choice for each size stays on the page until you clear it or reload. The example works offline.
 
 ## Try it
 
@@ -29,7 +28,7 @@ You can also copy the [skill directory](skills/design-urawaza) into your agent's
 | --- | --- | --- |
 | A label looks low | Shift the glyph up slightly | Does the geometric centre look better in a smaller control? |
 | A badge is hard to see | Compare the same colour on a badge and a panel | Can you still read the text in both themes? |
-| A hero looks lopsided | Reduce one margin beside the denser block | Does the spacing still work when the title wraps? |
+| A headline and photo look unbalanced | Reduce one margin beside the denser block | Does the spacing still work when the title wraps? |
 
 [Four worked examples](examples/optical-adjustments.md) cover these choices. The [full guide](skills/design-urawaza/SKILL.md) adds twelve possible adjustments and a checklist for a slide deck. If the point of the page is unclear, settle the wording first with [punchline-first](https://github.com/nomuman/punchline-first).
 
@@ -48,4 +47,4 @@ The sources below informed the examples, the order of adjustments and the slide 
 
 ## License
 
-MIT
+[MIT](LICENSE)

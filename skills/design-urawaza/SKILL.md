@@ -23,22 +23,22 @@ Compare the space around a dense photo with the space around a short title. Adju
 
 ## Part 2 — Adjust one thing at a time
 
-Start with the problem someone can point to. Compare at the real display size. A change earns its place if it fixes that problem without creating a new one.
+Pick the row that describes the layout. Keep an unedited copy beside the candidate.
 
 | Symptom | Change to try | When to undo it |
 | --- | --- | --- |
-| A status colour gets lost | 06. Remove a competing colour from secondary content. | Two states become hard to distinguish. |
-| Headings and labels look unrelated | 10. Use the same typeface and keep the difference in weight. | The roles become hard to tell apart. |
-| The page looks like a grid of boxes | 08. Remove one divider and group the items with space. | Readers associate an item with the wrong heading. |
-| The main figure looks crowded | 09. Widen the margin nearest the figure. | A related caption appears detached. |
-| The footer blends into the last section | 01. Set the footer on a solid band. | The footer draws more attention than the conclusion. |
-| A new section starts halfway down a page | 03. Test a coloured strip behind its heading. | The strip suggests a new topic within one sequence. |
-| Two messages compete | 05. Reduce the size of the supporting claim. | The qualifier becomes hard to read. |
-| A diagram has no clear starting point | 02. Mark its first step with a shape. | Readers mistake the shape for another data point. |
-| An exception disappears in a repeated pattern | 04. Offset the exception while keeping its label aligned. | The shift resembles a layout error at small widths. |
-| A caption lacks context | 07. Place the subject photo behind the caption. | Contrast fails over any part of the crop. |
-| A change in intensity is hard to see | 11. Try a gradient in a single hue. | It implies a continuous range where values are discrete. |
-| An audience uses two names for the same term | 12. Add its English name beside the local one. | The translation repeats information or forces a bad wrap. |
+| A status colour gets lost | Remove a competing colour from secondary content. | Two states become hard to distinguish. |
+| Headings and labels look unrelated | Use the same typeface and keep the difference in weight. | The roles become hard to tell apart. |
+| The page looks like a grid of boxes | Remove one divider and group the items with space. | Readers associate an item with the wrong heading. |
+| The main figure looks crowded | Widen the margin nearest the figure. | A related caption appears detached. |
+| The footer blends into the last section | Set the footer on a solid band. | The footer draws more attention than the conclusion. |
+| A new section starts halfway down a page | Test a coloured strip behind its heading. | The strip suggests a new topic within one sequence. |
+| Two messages compete | Reduce the size of the supporting claim. | The qualifier becomes hard to read. |
+| A diagram has no clear starting point | Mark its first step with a shape. | Readers mistake the shape for another data point. |
+| An exception disappears in a repeated pattern | Offset the exception while keeping its label aligned. | The shift resembles a layout error at small widths. |
+| A caption lacks context | Place the subject photo behind the caption. | Contrast fails over any part of the crop. |
+| A change in intensity is hard to see | Try a gradient in a single hue. | It implies a continuous range where values are discrete. |
+| An audience uses two names for the same term | Add its English name beside the local one. | The translation repeats information or forces a bad wrap. |
 
 ## Part 3 — Read the slide deck in sequence
 
@@ -52,7 +52,7 @@ View the thumbnails together, then check the densest and sparsest pages at prese
 6. **Grouping.** Equal panels suggest peers. Use an ordered sequence for steps and a shared axis for comparable values.
 7. **Pacing.** Identify where the audience needs time to read a chart. Follow it with the decision the chart informs, using the same labels and units.
 
-## Guardrails
+## When to stop
 
 Limit the first pass to two or three changes. Check whether the specific problem survives each edit. Stop when the original concern has been resolved. Describe any trade-off in legibility, interaction or hierarchy.
 
@@ -61,15 +61,13 @@ Limit the first pass to two or three changes. Check whether the specific problem
 - Yuichi Hara (CyberAgent), 「美しいUIを作るためにデザイナーが意識
   している ちょっとした考え方」, Speaker Deck (2024) —
   https://speakerdeck.com/yuichi_hara7/mei-siiuiwozuo-rutameni-dezainagayi-shi-siteiru-tiyotutositakao-efang
-  (Part 1's three rules: 上方距離過大の錯視、色の面積効果、重心。)
+  (Optical alignment, colour area and visual balance in Part 1.)
 - @mai_designlabo （まい｜デザイン脳の作り方 / NOGUCHI DESIGN),
   「デザインがしっくりこないときに試す裏技集」 (2026) —
   https://x.com/mai_designlabo/status/2124148025488757089
   (Part 2's twelve moves.)
 - @fujikururi, 「スライドの『AIっぽさ』図解」 (2026) —
   https://x.com/fujikururi/status/2124647602448982268
-  (Part 3's seven deck-level checks: background discipline, colour
-  semantics, accent discipline, one hero per page, structural
-  lines, relationship-first cards, page pacing.)
-- The symptom mapping, ordering, checks, and guardrails are this
-  skill's editorial layer on top of those sources.
+  (The seven slide checks in Part 3.)
+
+The examples and conditions for undoing a change were written for this guide.

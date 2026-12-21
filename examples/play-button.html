@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which triangle looks centred? · design-urawaza</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --ink: #173937; --paper: #f4f2ec; --guide: #d46b3e; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.5 system-ui, sans-serif;
+    accent-color: var(--ink);
+  }
+  main { max-width: 48rem; margin: clamp(2rem, 9vh, 7rem) auto; padding: 0 clamp(10px, 6vw - 12px, 3rem); }
+  h1 { font: normal clamp(2rem, 7vw, 3.4rem)/1.1 Georgia, serif; margin: 0; text-wrap: balance; }
+  p { margin: .75rem 0; }
+  .controls {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .3rem 1rem;
+    margin-top: 2rem;
+    padding-bottom: .65rem;
+    border-bottom: 1px solid;
+  }
+  legend { font-size: .875rem; font-weight: 650; }
+  fieldset, legend { padding: 0; border: none; margin: 0; }
+  fieldset { min-width: 0; }
+  label { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; cursor: pointer; }
+  label + label { margin-left: .9rem; }
+  input { margin: 0; width: 1.15rem; height: 1.15rem; }
+  input:focus-visible { outline: 3px solid #a5411a; outline-offset: 4px; }
+  .samples {
+    --size: 96px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-block: clamp(2rem, 8vh, 5rem);
+    border-bottom: 1px solid #a2b0aa;
+    text-align: center;
+  }
+  main:has(#size64:checked) .samples { --size: 64px; }
+  main:has(#size32:checked) .samples { --size: 32px; }
+  figure { margin: 0; position: relative; }
+  .circle { height: var(--size); width: var(--size); background: var(--ink); border-radius: 50%; margin: calc((96px - var(--size)) / 2) auto; }
+  svg { display: block; width: 100%; height: 100%; fill: white; }
+  figure:nth-child(2) svg { transform: translateY(-2px); }
+  figure:nth-child(3) svg { transform: translateY(-4px); }
+  figcaption { padding-top: 1.5rem; font-weight: 650; }
+  figcaption span { display: block; height: 1.8em; font-weight: 450; font-variant-numeric: tabular-nums; }
+  main:has(#guides:not(:checked)) figcaption span { visibility: hidden; }
+  main:has(#guides:checked) figure::after {
+    content: "";
+    position: absolute;
+    inset: 47px 0 auto;
+    border-top: 2px dashed var(--guide);
+  }
+  .hint { font-size: .92rem; max-width: 60ch; margin-top: 1.25rem; }
+  @media (max-width: 319px) { .samples { grid-template-columns: 1fr; gap: 1rem; } }
+</style>
+<main>
+  <h1>Which triangle looks centred?</h1>
+  <p lang="ja">円の真ん中に見える三角形を選び、サイズを変えてもう一度比べてください。</p>
+  <div class="controls">
+    <fieldset>
+      <legend>Diameter · <span lang="ja">直径</span></legend>
+      <label><input type="radio" name="size" id="size32">32 px</label>
+      <label><input type="radio" name="size" id="size64">64 px</label>
+      <label><input type="radio" name="size" id="size96" checked>96 px</label>
+    </fieldset>
+    <label><input type="checkbox" id="guides">Show guides · <span lang="ja">補助線</span></label>
+  </div>
+  <div class="samples">
+    <figure>
+      <div class="circle"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M36 28L71 48L36 68Z"/></svg></div>
+      <figcaption>A<span>0 px</span></figcaption>
+    </figure>
+    <figure>
+      <div class="circle"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M36 28L71 48L36 68Z"/></svg></div>
+      <figcaption>B<span>−2 px</span></figcaption>
+    </figure>
+    <figure>
+      <div class="circle"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M36 28L71 48L36 68Z"/></svg></div>
+      <figcaption>C<span>−4 px</span></figcaption>
+    </figure>
+  </div>
+  <p class="hint">Try 96 px, then 32 px. The triangles shrink with the circles. Their vertical offsets stay fixed. Show the guides to check your choice.</p>
+</main>
+</html>

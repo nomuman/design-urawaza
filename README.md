@@ -11,6 +11,8 @@ Does this play icon look centred? The three circles have the same diameter. Only
 
 `design-urawaza` helps an agent compare small changes to spacing, colour and visual weight. Start with a screenshot at the size people will see. Keep the original if the change makes no visible improvement.
 
+Download the [interactive comparison](examples/play-button.html) and open it in a browser. Pick the triangle that looks centred at 96 px, then try 32 px. Turn on the guides to reveal the offsets. The example works offline.
+
 ## Try it
 
 ```sh

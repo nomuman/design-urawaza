@@ -4,7 +4,7 @@
 
 ![Three vertical placements for one play icon](play-button.svg)
 
-Download and open [the size comparison](play-button.html) to see the circles at their intended sizes. Choose A, B or C at each size. Enable **Show centre line** to compare all three positions. The triangle moves up by 0, 2 and 4 px. Compare the tip of the triangle with the line, then compare the whole control without the line. A shift that helps at 96 px can feel exaggerated at 32 px.
+Download and open [the size comparison](play-button.html) to see the circles at their intended sizes. Choose A, B or C at each size. Enable **Show centre line** to compare all three positions. The triangle moves up by 0, 2 and 4 px. A 4 px shift is 1/24 of a 96 px circle and 1/8 of a 32 px circle. Hide the line to judge the icon at its intended size.
 
 ## A badge and a header
 

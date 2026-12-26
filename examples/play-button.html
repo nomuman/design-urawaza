@@ -67,6 +67,17 @@
   .tuner button:disabled { opacity: .38; cursor: default; }
   .tuner strong { font-variant-numeric: tabular-nums; }
   #save { color: inherit; padding: .55rem .25rem; display: inline-block; text-underline-offset: .24em; }
+  #reuse { margin-top: .6rem; }
+  #reuse summary { cursor: pointer; padding-block: .65rem; }
+  #reuse table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; }
+  #reuse th { font-size: .88rem; font-weight: 600; overflow-wrap: anywhere; }
+  #reuse th:first-child { width: 22%; }
+  #reuse tr { border-bottom: 1px solid #869b94; }
+  #reuse td { height: 114px; position: relative; padding: 0; }
+  #reuse .circle { margin: auto; }
+  main:has(#guides:checked) #reuse td::after {
+    content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; border-top: 2px dashed var(--guide);
+  }
   @media (max-width: 360px) {
     main { margin-top: .2rem; }
     .controls { gap: 0; }
@@ -131,6 +142,19 @@
     </div>
     <button id="undo"><span lang="en">Back to my pick</span><span lang="ja">選んだ位置に戻す</span></button>
     <a id="save"><span lang="en">Save SVG</span><span lang="ja">SVGを保存</span></a>
+    <details id="reuse">
+      <summary id="scale-title"><span lang="en">Will one SVG work at every size?</span><span lang="ja">このSVG、どの大きさでも使える？</span></summary>
+      <p lang="en">Left: resize the SVG. Right: keep the shift in pixels. Try a half-pixel nudge above and watch where the two part ways.</p>
+      <p lang="ja">左はSVGごと拡大縮小。右はずらす幅を固定。上で0.5 px動かすと、どこで違いが生まれるでしょう。</p>
+      <table aria-labelledby="scale-title">
+        <thead><tr>
+          <th scope="col"><span lang="en">Size</span><span lang="ja">直径</span></th>
+          <th scope="col"><span lang="en">Resized SVG</span><span lang="ja">SVGごと</span></th>
+          <th scope="col"><span lang="en">Fixed shift</span><span lang="ja">ずれは固定</span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
   </section>
 </main>
 <script>
@@ -159,11 +183,33 @@
   const up = document.getElementById("up");
   const down = document.getElementById("down");
 
+  const reuse = document.getElementById("reuse");
+  const comparisons = reuse.querySelector("tbody");
+
+  function showScaling(icon, y, size) {
+    comparisons.replaceChildren();
+    for (const target of sizes) {
+      const row = comparisons.insertRow();
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = target.value + " px";
+      row.append(label);
+      row.style.setProperty("--size", target.value + "px");
+      for (const offset of [y * target.value / size, y]) {
+        const preview = icon.cloneNode(true);
+        preview.style.setProperty("--offset", offset + "px");
+        row.insertCell().append(preview);
+      }
+    }
+  }
+
   function drawCopy(delta = 0) {
     const size = diameter();
     const original = [...choices].find(input => input.value === answers.get(size));
     edit.hidden = !original;
     if (!original) {
+      reuse.open = false;
+      comparisons.replaceChildren();
       save.removeAttribute("href");
       return;
     }
@@ -178,6 +224,7 @@
     copy.style.setProperty("--offset", y + "px");
     edit.style.setProperty("--size", size + "px");
     edit.querySelector(".pad").replaceChildren(copy);
+    showScaling(sample, y, size);
     // CSS shifts the preview in screen pixels. The saved artwork uses a 96-unit viewBox.
     const path = copy.querySelector("path").getAttribute("d");
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 96 96">

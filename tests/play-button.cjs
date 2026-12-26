@@ -94,3 +94,30 @@ for (const engine of [chromium, webkit]) {
     assert.ok(await edit.isHidden());
   });
 }
+
+for (const engine of [chromium, webkit]) {
+  test(engine.name() + " compares scaling the SVG with keeping the pixel shift", async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ locale: "en", offline: true, viewport: { width: 320, height: 740 } });
+    await page.goto(pathToFileURL("examples/play-button.html").href);
+    await page.locator('input[value=B]').check();
+    await page.locator("#reuse summary").press("Enter");
+    await page.locator("#up").click();
+    await page.locator("#up").click();
+    const offsets = () => page.locator("#reuse .circle").evaluateAll(circles => circles.map(circle => {
+      const box = circle.getBoundingClientRect();
+      return [box.width, circle.querySelector("svg").getBoundingClientRect().top - box.top];
+    }));
+    assert.deepEqual(await offsets(), [[32,-1],[32,-3],[64,-2],[64,-3],[96,-3],[96,-3]]);
+    await page.locator("#language").click();
+    await page.locator("#guides").check();
+    await page.locator("#size32").check();
+    await page.locator('input[value=C]').check();
+    await page.locator("#reuse summary").click();
+    assert.deepEqual(await offsets(), [[32,-4],[32,-4],[64,-8],[64,-4],[96,-12],[96,-4]]);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    await page.locator("#clear").click();
+    assert.deepEqual(await offsets(), []);
+  });
+}

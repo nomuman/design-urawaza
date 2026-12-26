@@ -34,6 +34,21 @@ for (const engine of [chromium, webkit]) {
 
     await page.locator("#language").click();
     assert.ok(await page.locator('input[value="B"]').isChecked());
+    await page.locator("#size32").check();
+    await page.locator(".samples .circle").first().click();
+    await page.locator("#size64").check();
+    await page.locator(".samples .circle").last().click();
+    await page.setViewportSize({ width: 320, height: 720 });
+    const results = page.locator("output .circle");
+    assert.deepEqual(await results.evaluateAll(circles => circles.map(circle => {
+      const box = circle.getBoundingClientRect();
+      return [box.width, circle.querySelector("svg").getBoundingClientRect().top - box.top];
+    })), [[96, -2], [64, -4], [32, 0]]);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    await page.locator("#guides").uncheck();
+    assert.equal(await results.count(), 0);
+    assert.doesNotMatch(await page.locator("output").textContent(), /−/);
+    await page.locator("#guides").check();
     await page.getByRole("button", { name: "Start over" }).click();
     assert.equal(await page.locator('input[name="pick"]:checked').count(), 0);
     assert.equal(await page.locator("#guides").isChecked(), false);

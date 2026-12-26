@@ -32,16 +32,19 @@
   .samples { --size: 96px; display: grid; grid-template-columns: repeat(3, 1fr); padding-block: clamp(1.4rem, 5vh, 3rem) .6rem; text-align: center; }
   main:has(#size64:checked) .samples { --size: 64px; }
   main:has(#size32:checked) .samples { --size: 32px; }
-  .sample { display: block; margin: 0; position: relative; }
+  .sample, .result { display: block; margin: 0; position: relative; }
+  .history:has(.result) { display: block; text-align: right; }
+  output:has(.result) { display: flex; flex-wrap: wrap; justify-content: space-evenly; text-align: center; gap: .8rem 0; }
+  .result { min-width: 96px; }
+  .result .offset { font-size: .9rem; }
   .sample:has(:checked) .choice { text-decoration: underline; text-underline-offset: .3rem; }
   .circle { display: block; height: var(--size); width: var(--size); background: var(--ink); border-radius: 50%; margin: calc((96px - var(--size)) / 2) auto; }
   svg { display: block; width: 100%; height: 100%; fill: white; }
-  .sample:nth-child(2) svg { transform: translateY(-2px); }
-  .sample:nth-child(3) svg { transform: translateY(-4px); }
+  .circle svg { transform: translateY(var(--offset)); }
   .choice { margin-top: .65rem; font-weight: 650; }
   .offset { display: block; color: #933b1b; font-variant-numeric: tabular-nums; font-weight: 620; }
   main:has(#guides:not(:checked)) .offset { visibility: hidden; }
-  main:has(#guides:checked) .sample::after {
+  main:has(#guides:checked) .sample::after, .result::after {
     content: "";
     pointer-events: none;
     position: absolute;
@@ -52,7 +55,7 @@
   output:empty + button { display: none; }
   output { font-variant-numeric: tabular-nums; font-weight: 650; }
   .explanation { margin: 1rem 0; font-size: .94rem; }
-  main:has(#guides:not(:checked)) .explanation { display: none; }
+  main:has(#guides:not(:checked), .result) .explanation { display: none; }
   @media (max-width: 360px) {
     main { margin-top: .2rem; }
     .controls { gap: 0; }
@@ -75,17 +78,17 @@
   </h1>
   <div class="samples" role="group" aria-labelledby="question">
     <label class="sample">
-      <span class="circle"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M36 28L71 48L36 68Z"/></svg></span>
+      <span class="circle" style="--offset:0px"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M36 28L71 48L36 68Z"/></svg></span>
       <span class="choice"><input type="radio" name="pick" value="A">A</span>
       <span class="offset">0 px</span>
     </label>
     <label class="sample">
-      <span class="circle"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M36 28L71 48L36 68Z"/></svg></span>
+      <span class="circle" style="--offset:-2px"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M36 28L71 48L36 68Z"/></svg></span>
       <span class="choice"><input type="radio" name="pick" value="B">B</span>
       <span class="offset">−2 px</span>
     </label>
     <label class="sample">
-      <span class="circle"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M36 28L71 48L36 68Z"/></svg></span>
+      <span class="circle" style="--offset:-4px"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M36 28L71 48L36 68Z"/></svg></span>
       <span class="choice"><input type="radio" name="pick" value="C">C</span>
       <span class="offset">−4 px</span>
     </label>
@@ -112,6 +115,7 @@
   const sizes = document.querySelectorAll("input[name=size]");
   const output = document.querySelector("output");
   const answers = new Map();
+  const guides = document.getElementById("guides");
 
   function showLanguage(ja) {
     document.documentElement.lang = ja ? "ja" : "en";
@@ -129,12 +133,29 @@
     for (const choice of choices) choice.checked = answers.get(size) === choice.value;
     document.querySelector('p[lang="ja"] .fraction').textContent = `（直径の1/${size / 4}）`;
     document.querySelector('p[lang="en"] .fraction').textContent = `, or 1/${size / 4} of the diameter`;
-    output.textContent = [...answers].map(([size, pick]) => size + " px → " + pick).join("  /  ");
+    if (!guides.checked || answers.size < 2) {
+      output.textContent = [...answers].map(([size, pick]) => size + " px → " + pick).join("  /  ");
+      return;
+    }
+    // Keep the chosen icons at their original sizes on a common centre line.
+    output.replaceChildren();
+    for (const { value: diameter } of [...sizes].reverse()) {
+      const pick = answers.get(diameter);
+      if (!pick) continue;
+      const sample = document.querySelector('input[value="' + pick + '"]').closest(".sample");
+      const result = document.createElement("span");
+      result.className = "result";
+      result.style.setProperty("--size", diameter + "px");
+      result.append(sample.querySelector(".circle").cloneNode(true), diameter + " px → " + pick,
+                    sample.querySelector(".offset").cloneNode(true));
+      output.append(result);
+    }
   }
 
   language.hidden = false;
   showLanguage(navigator.language.startsWith("ja"));
   language.onclick = () => showLanguage(document.documentElement.lang !== "ja");
+  guides.onchange = showChoices;
   for (const size of sizes) size.onchange = showChoices;
   for (const choice of choices) {
     choice.onchange = () => {
@@ -145,7 +166,7 @@
   document.getElementById("clear").onclick = () => {
     answers.clear();
     document.getElementById("size96").checked = true;
-    document.getElementById("guides").checked = false;
+    guides.checked = false;
     showChoices();
     choices[0].focus();
   };

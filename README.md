@@ -14,6 +14,8 @@ Download the [interactive comparison](examples/play-button.html) and open it in 
 
 If none feels right, nudge a copy of your pick in **0.5 px steps**. Turn on the centre line to see the offset, then save the adjusted icon as SVG. Each diameter has its own adjustment. Switching A/B/C starts a fresh copy at that size.
 
+Open **Will one SVG work at every size?** to compare scaling one file against keeping your shift constant in pixels. At 96 px a 3 px lift shrinks to just 1 px at 32 px.
+
 ## Try it
 
 ```sh

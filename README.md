@@ -12,6 +12,8 @@ Does this play icon look centred? The three circles have the same diameter. Only
 
 Download the [interactive comparison](examples/play-button.html) and open it in a browser. Pick the triangle that looks centred at 96 px, then try 32 px. Turn on **Show centre line** to compare your picks side by side at their actual sizes and see the offsets. **Start over** clears your picks, hides the line and returns to 96 px. The page works offline and keeps no history after reload.
 
+If none feels right, nudge a copy of your pick in **0.5 px steps**. Turn on the centre line to see the offset, then save the adjusted icon as SVG. Each diameter has its own adjustment. Switching A/B/C starts a fresh copy at that size.
+
 ## Try it
 
 ```sh

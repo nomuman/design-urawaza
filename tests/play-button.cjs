@@ -55,3 +55,42 @@ for (const engine of [chromium, webkit]) {
     assert.equal(await page.locator("output").textContent(), "");
   });
 }
+
+for (const engine of [chromium, webkit]) {
+  test(`${engine.name()} turns an eye adjustment into an exact, size-specific SVG`, async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ locale: "en", offline: true, viewport: { width: 320, height: 740 } });
+    await page.goto(pathToFileURL("examples/play-button.html").href);
+    const edit = page.locator("#edit");
+    assert.ok(await edit.isHidden());
+    await page.locator('input[value=C]').check();
+    await page.locator("#up").press("Enter");
+    assert.ok(await page.locator("#measure").isHidden());
+    await page.locator("#guides").check();
+    assert.equal(await page.locator("#measure").textContent(), "−4.5 px");
+    assert.ok(await page.locator('input[value=C]').isChecked());
+    await page.locator("#size32").check();
+    assert.ok(await edit.isHidden());
+    await page.locator('input[value=A]').check();
+    await page.locator("#down").click();
+    await page.locator("#language").click();
+    assert.equal(await page.locator("#measure").textContent(), "+0.5 px");
+    const saved = page.waitForEvent("download");
+    await page.locator("#save").click();
+    const file = await saved;
+    const svg = await require("node:fs/promises").readFile(await file.path(), "utf8");
+    assert.match(svg, /width="32" height="32"/);
+    assert.match(svg, /translate\(0 1\.5\)/);
+    assert.doesNotMatch(svg, /script|foreignObject|href=/i);
+    await page.locator("#size96").check();
+    assert.equal(await page.locator("#measure").textContent(), "−4.5 px");
+    for (let i = 0; i < 3; i++) await page.locator("#up").click();
+    assert.ok(await page.locator("#up").isDisabled());
+    await page.locator("#undo").click();
+    assert.equal(await page.locator("#measure").textContent(), "−4 px");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    await page.locator("#clear").click();
+    assert.ok(await edit.isHidden());
+  });
+}

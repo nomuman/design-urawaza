@@ -56,6 +56,17 @@
   output { font-variant-numeric: tabular-nums; font-weight: 650; }
   .explanation { margin: 1rem 0; font-size: .94rem; }
   main:has(#guides:not(:checked), .result) .explanation { display: none; }
+  #edit { border-top: 1px solid #869b94; padding-top: 1rem; }
+  #edit h2 { margin: 0; font-size: 1.05rem; }
+  #edit p { margin: .2rem 0 .75rem; font-size: .94rem; }
+  .tuner { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+  .tuner .circle { margin: auto; }
+  .tuner .pad { position: relative; width: 96px; height: 96px; display: grid; }
+  main:has(#guides:checked) .pad::after { content: ""; position: absolute; inset: 47px 0 auto; border-top: 2px dashed var(--guide); }
+  .tuner button { padding-inline: .75rem; min-width: 44px; border: 1px solid; border-radius: 2rem; text-decoration: none; }
+  .tuner button:disabled { opacity: .38; cursor: default; }
+  .tuner strong { font-variant-numeric: tabular-nums; }
+  #save { color: inherit; padding: .55rem .25rem; display: inline-block; text-underline-offset: .24em; }
   @media (max-width: 360px) {
     main { margin-top: .2rem; }
     .controls { gap: 0; }
@@ -108,6 +119,19 @@
   </div>
   <p class="explanation" lang="en">C moves up 4 px<span class="fraction"></span>.</p>
   <p class="explanation" lang="ja">Cは4 px<span class="fraction"></span>上にずれています。</p>
+  <section id="edit" hidden>
+    <h2><span lang="en">What if none of the three fits?</span><span lang="ja">三つの間に、ちょうどいい位置があるかも。</span></h2>
+    <p lang="en">Nudge a copy by half a pixel. Show the centre line to measure it. Your first pick stays above.</p>
+    <p lang="ja">最初の選択はそのまま。複製を0.5 pxずつ動かし、中心線を表示して量ってみてください。</p>
+    <div class="tuner">
+      <div class="pad"><span class="circle"></span></div>
+      <button id="up"><span lang="en">↑ Up</span><span lang="ja">↑ 上</span></button>
+      <button id="down"><span lang="en">↓ Down</span><span lang="ja">↓ 下</span></button>
+      <strong id="measure" aria-live="polite"></strong>
+    </div>
+    <button id="undo"><span lang="en">Back to my pick</span><span lang="ja">選んだ位置に戻す</span></button>
+    <a id="save"><span lang="en">Save SVG</span><span lang="ja">SVGを保存</span></a>
+  </section>
 </main>
 <script>
   const language = document.getElementById("language");
@@ -128,7 +152,51 @@
     return document.querySelector("input[name=size]:checked").value;
   }
 
+  const edits = new Map();
+  const edit = document.getElementById("edit");
+  const save = document.getElementById("save");
+  const measure = document.getElementById("measure");
+  const up = document.getElementById("up");
+  const down = document.getElementById("down");
+
+  function drawCopy(delta = 0) {
+    const size = diameter();
+    const original = [...choices].find(input => input.value === answers.get(size));
+    edit.hidden = !original;
+    if (!original) {
+      save.removeAttribute("href");
+      return;
+    }
+    const sample = original.closest(".sample").querySelector(".circle");
+    const y = (edits.get(size) ?? parseFloat(sample.style.getPropertyValue("--offset"))) + delta;
+    edits.set(size, y);
+    up.disabled = y <= -6;
+    down.disabled = y >= 6;
+    measure.hidden = !guides.checked;
+    measure.textContent = (y > 0 ? "+" : "") + String(y).replace("-", "−") + " px";
+    const copy = sample.cloneNode(true);
+    copy.style.setProperty("--offset", y + "px");
+    edit.style.setProperty("--size", size + "px");
+    edit.querySelector(".pad").replaceChildren(copy);
+    // CSS shifts the preview in screen pixels. The saved artwork uses a 96-unit viewBox.
+    const path = copy.querySelector("path").getAttribute("d");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 96 96">
+<circle cx="48" cy="48" r="48" fill="#173937"/>
+<path fill="white" transform="translate(0 ${y * 96 / size})" d="${path}"/>
+</svg>`;
+    save.download = "play-" + size + ".svg";
+    save.href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  up.onclick = () => drawCopy(-0.5);
+  down.onclick = () => drawCopy(0.5);
+  document.getElementById("undo").onclick = () => {
+    edits.delete(diameter());
+    drawCopy();
+  };
+
   function showChoices() {
+    drawCopy();
     const size = diameter();
     for (const choice of choices) choice.checked = answers.get(size) === choice.value;
     document.querySelector('p[lang="ja"] .fraction').textContent = `（直径の1/${size / 4}）`;
@@ -159,12 +227,14 @@
   for (const size of sizes) size.onchange = showChoices;
   for (const choice of choices) {
     choice.onchange = () => {
+      edits.delete(diameter());
       answers.set(diameter(), choice.value);
       showChoices();
     };
   }
   document.getElementById("clear").onclick = () => {
     answers.clear();
+    edits.clear();
     document.getElementById("size96").checked = true;
     guides.checked = false;
     showChoices();

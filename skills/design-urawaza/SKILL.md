@@ -1,6 +1,6 @@
 ---
 name: design-urawaza
-description: Compare small UI, slide and graphic adjustments through optical alignment, colour area and visual weight. Use when a layout feels uneven or an icon looks off-centre. Check the result at the intended size and keep the original when it works better.
+description: Compare small UI, slide and graphic adjustments through optical alignment, colour area and visual weight, and finish app interactions by naming the move (stagger, overshoot, elevation, shared-element transition, momentum, optimistic UI, Doherty threshold, friction, empty state) with concrete numbers. Use when a layout feels uneven, an icon looks off-centre, or a tap, list, scroll or loading state feels dead. Check the result at the intended size and keep the original when it works better.
 ---
 
 # design-urawaza
@@ -52,6 +52,24 @@ View the thumbnails together, then check the densest and sparsest pages at prese
 6. **Grouping.** Equal panels suggest peers. Use an ordered sequence for steps and a shared axis for comparable values.
 7. **Pacing.** Identify where the audience needs time to read a chart. Follow it with the decision the chart informs, using the same labels and units.
 
+## Part 4 — Name the interaction move
+
+Parts 1–3 fix how a design looks. An app also fails in how it answers a touch. "Make it feel nice" gives an agent nothing to build; a craft term plus a number does. Try one row, compare against the original interaction, and keep the number only if the symptom goes.
+
+| Symptom | Named move to try | When to undo it |
+| --- | --- | --- |
+| A list pops in all at once | **Stagger:** cards fade in rising about 12 px, about 50 ms apart. | The last item arrives late enough to feel like loading. Cap the total. |
+| A like or favourite tap feels dead | **Overshoot:** shrink to about 0.7× on press, pass the target at about 1.25×, settle at 1× inside about 0.4 s. | The icon draws more attention than the content it marks. |
+| A dragged card looks glued to the page | **Elevation:** on grab, deepen the shadow, scale up slightly, leave a translucent placeholder. | The shadow reads as a different state, such as selected or disabled. |
+| List to detail feels like a teleport | **Shared-element transition:** the tapped photo expands into the detail photo; back retraces the path. | The two images differ in crop or content, so the connection looks like a glitch. |
+| Horizontal scrolling stops dead at finger-lift | **Momentum:** keep sliding after release, decelerate gradually, overshoot slightly and bounce at the edge. Prefer native scroll physics. | Items overshoot their snap points or the bounce fights a nested scroller. |
+| Adding an item waits on the server | **Optimistic UI:** insert the row at once with a small sending mark; on failure remove it and give the reason in place. | Failure is common, or the action is payment or otherwise irreversible. Those wait, or get friction. |
+| Loading shows a blank screen | **Doherty threshold:** answer within about 0.4 s; if it takes longer, show a skeleton of the layout and swap content in. | The skeleton's shape does not match what arrives, so the swap jumps. |
+| Delete is one accidental tap away | **Friction:** only for irreversible actions, require a swipe to confirm instead of a tap. | The action is everyday or undoable. Friction there is just slowness. |
+| Zero items is a blank screen | **Empty state:** one line saying what belongs here, plus a centred button to add the first item. | The screen is empty because of an error or a filter. Say that instead, with a way out. |
+
+Order: responsiveness first (optimistic UI, Doherty threshold), then continuity (shared element, momentum), then delight (stagger, overshoot). Friction and empty state are safety nets where the failure happens, not decoration. Respect `prefers-reduced-motion`; motion is a budget, and a stagger that delays content is a loading screen in disguise.
+
 ## When to stop
 
 Limit the first pass to two or three changes. Check whether the specific problem survives each edit. Stop when the original concern has been resolved. Describe any trade-off in legibility, interaction or hierarchy.
@@ -70,4 +88,4 @@ Limit the first pass to two or three changes. Check whether the specific problem
   https://x.com/fujikururi/status/2124647602448982268
   (The seven slide checks in Part 3.)
 
-The examples and conditions for undoing a change were written for this guide.
+Part 4 uses standard interaction vocabulary (stagger, overshoot, optimistic UI and the rest are common craft terms, not one author's coinage). The examples and conditions for undoing a change were written for this guide.

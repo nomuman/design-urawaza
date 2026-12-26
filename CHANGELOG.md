@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-12-26
+
+Added Part 4, nine interaction moves named in craft vocabulary: stagger, overshoot, elevation, shared-element transition, momentum, optimistic UI, Doherty threshold, friction and empty state. Each row pairs a symptom with a starting number and a condition for undoing it, in the same compare-and-keep-the-original form as the visual adjustments.
+
 ## 0.2.0 — 2026-11-23
 
 Added seven checks for a sequence of slides, based on [@fujikururi’s examples](https://x.com/fujikururi/status/2124647602448982268). The checks cover changes in background and colour meaning, chart emphasis, reading order, dividers, grouping and pacing.

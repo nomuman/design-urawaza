@@ -36,7 +36,7 @@ npx skills add nomuman/design-urawaza --skill design-urawaza
 
 上下の余白を48対52にするのは比較の出発点です。50対50ですでに自然に見えるなら、そのまま残します。
 
-[4つの比較例](examples/optical-adjustments.md)と[調整の手順](skills/design-urawaza/SKILL.md)に、変更を見送る条件も書いています。文章の要点を先に決めたいときは [punchline-first](https://github.com/nomuman/punchline-first) も使えます。
+[4つの比較例](examples/optical-adjustments.md)と[調整の手順](skills/design-urawaza/SKILL.md)に、変更を見送る条件も書いています。手順の後半には、触った瞬間の仕上げも9手あります。スタッガー、オーバーシュート、エレベーション、共有要素遷移、モメンタム、楽観的UI、ドハティの閾値、フリクション、エンプティステート。「いい感じに」ではなく名前と数値で頼むための一覧です。一覧が一度に出るなら50ミリ秒ずつのスタッガー、いいねの手ごたえが無いなら0.4秒以内のオーバーシュート、読み込みが白画面ならスケルトン、という具合です。文章の要点を先に決めたいときは [punchline-first](https://github.com/nomuman/punchline-first) も使えます。
 
 ## 出典とクレジット
 

@@ -34,7 +34,7 @@ You can also copy the [skill directory](skills/design-urawaza) into your agent's
 | A badge is hard to see | Compare the same colour on a badge and a panel | Can you still read the text in both themes? |
 | A headline and photo look unbalanced | Reduce one margin beside the denser block | Does the spacing still work when the title wraps? |
 
-[Four worked examples](examples/optical-adjustments.md) cover these choices. The [full guide](skills/design-urawaza/SKILL.md) adds twelve possible adjustments and a checklist for a slide deck. If the point of the page is unclear, settle the wording first with [punchline-first](https://github.com/nomuman/punchline-first).
+[Four worked examples](examples/optical-adjustments.md) cover these choices. The [full guide](skills/design-urawaza/SKILL.md) adds twelve possible adjustments, a checklist for a slide deck, and nine interaction moves named in craft vocabulary — stagger, overshoot, elevation, shared-element transition, momentum, optimistic UI, Doherty threshold, friction, empty state — each with a starting number and a condition for undoing it. Ask by name, not "make it feel nice": a list that pops in all at once gets a 50 ms stagger; a dead like button gets overshoot inside 0.4 s; a blank loading screen gets a skeleton. If the point of the page is unclear, settle the wording first with [punchline-first](https://github.com/nomuman/punchline-first).
 
 ## Sources & credit
 

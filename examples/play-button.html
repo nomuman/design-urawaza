@@ -186,7 +186,14 @@
   const reuse = document.getElementById("reuse");
   const comparisons = reuse.querySelector("tbody");
 
+  function revealComparison() {
+    if (reuse.open) comparisons.scrollIntoView({ block: "nearest" });
+  }
+  reuse.ontoggle = revealComparison;
+
   function showScaling(icon, y, size) {
+    const ja = document.documentElement.lang === "ja";
+    const amount = new Intl.NumberFormat(ja ? "ja" : "en", {maximumFractionDigits: 2});
     comparisons.replaceChildren();
     for (const target of sizes) {
       const row = comparisons.insertRow();
@@ -198,7 +205,12 @@
       for (const offset of [y * target.value / size, y]) {
         const preview = icon.cloneNode(true);
         preview.style.setProperty("--offset", offset + "px");
-        row.insertCell().append(preview);
+        const cell = row.insertCell();
+        const distance = amount.format(Math.abs(offset)) + " px";
+        const description = offset === 0 ? (ja ? "中央" : "Centred")
+          : ja ? distance + (offset < 0 ? " 上" : " 下") : distance + (offset < 0 ? " up" : " down");
+        cell.setAttribute("aria-label", description);
+        cell.append(preview);
       }
     }
   }
@@ -235,8 +247,12 @@
     save.href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
-  up.onclick = () => drawCopy(-0.5);
-  down.onclick = () => drawCopy(0.5);
+  function nudge(delta) {
+    drawCopy(delta);
+    revealComparison();
+  }
+  up.onclick = () => nudge(-0.5);
+  down.onclick = () => nudge(0.5);
   document.getElementById("undo").onclick = () => {
     edits.delete(diameter());
     drawCopy();
@@ -269,7 +285,10 @@
 
   language.hidden = false;
   showLanguage(navigator.language.startsWith("ja"));
-  language.onclick = () => showLanguage(document.documentElement.lang !== "ja");
+  language.onclick = () => {
+    showLanguage(document.documentElement.lang !== "ja");
+    drawCopy();
+  };
   guides.onchange = showChoices;
   for (const size of sizes) size.onchange = showChoices;
   for (const choice of choices) {

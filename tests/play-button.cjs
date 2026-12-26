@@ -102,9 +102,18 @@ for (const engine of [chromium, webkit]) {
     const page = await browser.newPage({ locale: "en", offline: true, viewport: { width: 320, height: 740 } });
     await page.goto(pathToFileURL("examples/play-button.html").href);
     await page.locator('input[value=B]').check();
+    await page.setViewportSize({ width: 320, height: 640 });
     await page.locator("#reuse summary").press("Enter");
+    const tableInView = () => page.waitForFunction(() => {
+      const box = document.querySelector("#reuse tbody").getBoundingClientRect();
+      return box.top >= -1 && box.bottom <= innerHeight + 1;
+    }, null, {timeout: 2500});
+    await tableInView();
     await page.locator("#up").click();
     await page.locator("#up").click();
+    await tableInView();
+    assert.equal(await page.getByRole("cell",{name: /px up/}).count(), 6);
+    assert.equal(await page.getByRole("cell",{name:"1 px up", exact:true}).count(), 1);
     const offsets = () => page.locator("#reuse .circle").evaluateAll(circles => circles.map(circle => {
       const box = circle.getBoundingClientRect();
       return [box.width, circle.querySelector("svg").getBoundingClientRect().top - box.top];
@@ -115,6 +124,7 @@ for (const engine of [chromium, webkit]) {
     await page.locator("#size32").check();
     await page.locator('input[value=C]').check();
     await page.locator("#reuse summary").click();
+    assert.equal(await page.getByRole("cell",{name:"12 px 上", exact:true}).count(), 1);
     assert.deepEqual(await offsets(), [[32,-4],[32,-4],[64,-8],[64,-4],[96,-12],[96,-4]]);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
     await page.locator("#clear").click();
